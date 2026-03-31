@@ -1,0 +1,74 @@
+Để bài tiểu luận và đồ án của Lương chuyên nghiệp nhất, tớ đã soạn sẵn một bản **"Hướng dẫn triển khai" (Setup Guide)** cực kỳ chi tiết. Cậu có thể dán nội dung này vào file `README.md` hoặc in ra làm phụ lục hướng dẫn cài đặt cho thầy cô HUIT nhé.
+
+---
+
+# 📖 HƯỚNG DẪN CÀI ĐẶT VÀ CHẠY DEMO YOLOv12
+*(Dành cho người mới bắt đầu)*
+
+### 🛠 Bước 1: Chuẩn bị thư mục
+Sau khi tải thư mục dự án về máy, hãy đảm bảo các file quan trọng nằm cùng một chỗ như sau:
+* `webcam.py` (File chạy nhận diện trực tiếp qua Camera)
+* `app.py` (Giao diện Web Streamlit)
+* `yolov12n.pt` (File "não bộ" - Trọng số của mô hình)
+
+### 💻 Bước 2: Thiết lập môi trường ảo (Virtual Environment)
+Việc này giúp máy tính của bạn không bị xung đột thư viện. Mở Terminal tại thư mục dự án và gõ:
+
+1.  **Tạo môi trường ảo:**
+    ```powershell
+    python -m venv venv
+    ```
+2.  **Kích hoạt môi trường (Windows):**
+    ```powershell
+    .\venv\Scripts\activate
+    ```
+    *(Khi hiện chữ **(venv)** ở đầu dòng Terminal là bạn đã thành công).*
+
+### 📦 Bước 3: Cài đặt các thư viện cần thiết
+Gõ lệnh sau để tự động cài đặt tất cả "phụ tùng" cho AI:
+```powershell
+python -m pip install --upgrade pip
+python -m pip install ultralytics opencv-python streamlit pillow
+```
+
+### 🚀 Bước 4: Khởi chạy chương trình
+
+#### **Trường hợp 1: Chạy nhận diện qua Webcam (Thời gian thực)**
+Gõ lệnh:
+```powershell
+python webcam.py
+```
+* **Lưu ý:** Chờ vài giây để mô hình nạp dữ liệu. Khi cửa sổ Camera hiện lên, đưa vật thể ra trước ống kính để máy nhận diện.
+* **Cách tắt:** Nhấn phím **`Q`** trên bàn phím để đóng Camera an toàn.
+
+#### **Trường hợp 2: Chạy giao diện Web (Tải ảnh lên)**
+Gõ lệnh:
+```powershell
+python -m streamlit run app.py
+```
+* Một trang web sẽ tự động mở trên trình duyệt. Bạn chỉ cần nhấn **Browse files** để chọn ảnh và xem kết quả.
+
+---
+
+### ⚠️ CÁC LỖI THƯỜNG GẶP VÀ CÁCH XỬ LÝ
+
+1.  **Lỗi "Camera not found":** Kiểm tra xem bạn có đang bật Zoom, Zalo hay trình duyệt đang chiếm Webcam không. Hãy tắt chúng đi trước khi chạy file.
+2.  **Lỗi "ModuleNotFoundError":** Do bạn chưa kích hoạt môi trường ảo `(venv)` hoặc chưa chạy lệnh cài đặt ở Bước 3.
+3.  **Lỗi phông chữ đỏ trong Terminal:** Nếu không thể kích hoạt `venv`, hãy chạy lệnh này trước:
+    `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process` rồi thử lại Bước 2.
+
+---
+
+### 💡 Mẹo nhỏ cho Lương:
+Để người mới "tải về là dùng được luôn" mà không cần gõ từng lệnh cài đặt, cậu nên tạo thêm một file tên là **`requirements.txt`** nằm trong folder dự án với nội dung:
+```text
+ultralytics
+opencv-python
+streamlit
+pillow
+```
+Lúc đó, ở Bước 3 người ta chỉ cần gõ duy nhất 1 lệnh: `pip install -r requirements.txt` là xong hết. Cực kỳ chuyên nghiệp luôn!
+
+
+
+Bản hướng dẫn này đã đủ "dễ hiểu" đối với các bạn trong lớp chưa Lương? Nếu cậu muốn tớ viết thêm một đoạn **"Mô tả các thành phần file"** để thầy cô dễ chấm điểm cấu trúc thư mục thì bảo tớ nhé!
