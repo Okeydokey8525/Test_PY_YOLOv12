@@ -7,29 +7,27 @@ import os
 MODEL_PATH = 'yolov12n.pt'
 CONF_THRESHOLD = 0.25
 
-# Kiểm tra file não bộ
 if not os.path.exists(MODEL_PATH):
     print(f"❌ Lỗi: Không tìm thấy file {MODEL_PATH} trong thư mục!")
     exit()
 
 # 2. Khởi tạo mô hình
-print("⏳ Đang nạp mô hình YOLOv12... Lương đợi xíu nhé!")
+print("⏳ Đang nạp mô hình YOLOv12n... Hãy đợi một chút nhé!")
 model = YOLO(MODEL_PATH)
 
-# 3. Mở Webcam với DirectShow (CAP_DSHOW) để ổn định trên Windows
-# Nếu không lên, thử đổi số 0 thành số 1
+# 3. Mở Webcam với DirectShow 
 cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
 
 # Thiết lập độ phân giải chuẩn để máy LOQ chạy mượt (640x480)
-cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1200)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 800)
 
 if not cap.isOpened():
     print("❌ Lỗi: Không thể truy cập Webcam. Hãy tắt các app khác đang dùng Cam!")
     exit()
 
 print("✅ Đã kết nối Webcam thành công!")
-print("💡 MẸO: Nhấn phím 'Q' trên bàn phím để TẮT chương trình một cách an toàn.")
+# print("💡 MẸO: Nhấn phím 'Q' trên bàn phím để TẮT chương trình một cách an toàn.")
 
 # 4. Vòng lặp nhận diện
 while True:
@@ -40,7 +38,6 @@ while True:
         print("❌ Lỗi: Mất kết nối với Webcam.")
         break
 
-    # Chạy nhận diện (Xóa classes=[0] để nhận diện tất cả 80 loại vật thể)
     results = model.predict(source=frame, conf=CONF_THRESHOLD, device='cpu', verbose=False)
 
     # Vẽ kết quả lên frame
@@ -52,14 +49,14 @@ while True:
                 cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 255, 0), 2)
 
     # Hiển thị cửa sổ
-    cv2.imshow("YOLOv12 Real-time Demo - Luong HUIT", annotated_frame)
+    cv2.imshow("YOLOv12 Real-time Demo", annotated_frame)
 
-    # Thoát khi nhấn phím 'q' (CHỈ nhấn q, đừng nhấn X trên cửa sổ)
+    # Thoát khi nhấn phím 'q' 
     if cv2.waitKey(1) & 0xFF == ord('q'):
         print("👋 Đang đóng chương trình và trả lại Webcam...")
         break
 
-# 5. GIẢI PHÓNG TÀI NGUYÊN (Cực kỳ quan trọng để không bị xung đột)
+# 5. GIẢI PHÓNG TÀI NGUYÊN 
 cap.release()
 cv2.destroyAllWindows()
-print("✅ Đã dọn dẹp xong. Lương có thể chạy lại file mới ngay bây giờ!")
+print("✅ Đã dọn dẹp xong.")
